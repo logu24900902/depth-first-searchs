@@ -1,6 +1,6 @@
 <h1>ExpNo 2 : Implement Depth First Search Traversal of a Graph</h1> 
-<h3>Name: </h3>
-<h3>Register Number:     </h3>
+<h3>Name: LOGU R </h3>
+<h3>Register Number: 212224230141    </h3>
 <H3>Aim:</H3>
 <p> To Implement Depth First Search Traversal of a Graph using Python 3.</p>
 <h3>Theory:</h3>
@@ -88,8 +88,72 @@ F H <BR>
 <hr>
 ['0', '1', '2', '3', '4']
 
-<hr>
-<h3>Result:</h3>
-<hr>
+# PROGRAM :
+```
+from collections import defaultdict
+import networkx as nx
+import matplotlib.pyplot as plt
+
+graph = defaultdict(list)
+G = nx.Graph()
+
+nodes, edges = map(int, input().split())
+
+for i in range(edges):
+    u, v = input().split()
+    graph[u].append(v)
+    graph[v].append(u)
+    G.add_edge(u, v)
+
+print("Graph:", dict(graph))
+
+# Draw the graph
+pos = nx.spring_layout(G)
+fig, ax = plt.subplots()
+
+nx.draw_networkx(
+    G,
+    pos=pos,
+    ax=ax,
+    with_labels=True,
+    node_color="lightblue",
+    edge_color="red",
+    width=2,
+    node_size=2000
+)
+
+plt.show()
+
+# Depth First Search
+def dfs(graph, start, visited, path):
+    visited[start] = True
+    path.append(start)
+
+    for neighbour in graph[start]:
+        if not visited[neighbour]:
+            dfs(graph, neighbour, visited, path)
+
+    return path
+
+# Input starting node
+start = input("Enter start node: ")
+
+path = []
+visited = defaultdict(bool)
+
+if start in G:
+    dfs(graph, start, visited, path)
+    print("Depth First Search:")
+    print(path)
+else:
+    print("Starting node not found!")
+
+```
+
+
+# OUTPUT:
+<img width="727" height="742" alt="image" src="https://github.com/user-attachments/assets/0db23b00-66cf-4e12-9a80-40c130937ae1" />
+
+# Result:
 <p>Thus,a Graph was constructed and implementation of Depth First Search for the same graph was done successfully.</p>
 
